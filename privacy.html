@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms Checker: Privacy Policy</title>
+<style>
+/* ===========================================================================
+   TERMS CHECKER PRIVACY POLICY
+   Built as the artifacts of its own world: the extension detail card, an
+   (empty) network log, the install permission ledger, a storage inspector,
+   and one formal clause. The network log is the point: this document's
+   central claim is that nothing leaves your machine, and the honest way to
+   render that claim is the log that would show it if it did.
+   Self-contained: system fonts, CSS-drawn devices, no external requests.
+   ======================================================================== */
+:root{
+  color-scheme: light dark;
+  --ui: Seravek, 'Gill Sans Nova', Avenir, 'Avenir Next', Calibri, system-ui, sans-serif;
+  --book: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  /* Computed with ~/.claude/tools/palette.py (OKLCH + WCAG), same family as
+     the extension itself. Ratios below are measured against --paper. */
+  --paper:#f9f7ef;              /* oklch(0.975 0.010 92) */
+  --panel:#f2ecde;              /* stock, darker than the page */
+  --sunk:#ece2ce;
+  --ink:#2f2822;                /* 13.53:1 */
+  --ink-2:#62564c;              /*  6.63:1 */
+  --ink-3:#7a6e61;              /*  4.63:1 */
+  --rule:#dad3c6;
+  --rule-strong:#bab0a1;
+  --rust:#9e4427;               /*  5.92:1 */
+  --olive:#475a2e;              /*  7.07:1 */
+  --slate:#356a84;              /*  5.52:1 */
+  --shadow: 0 1px 1px rgba(60,48,34,.05), 0 2px 4px -1px rgba(60,48,34,.06), 0 6px 12px -3px rgba(60,48,34,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14100e; --panel:#231e18; --sunk:#0c0907;
+    --ink:#f0ece5; --ink-2:#c3b9ad; --ink-3:#968a7b;
+    --rule:#39312a; --rule-strong:#5a5146;
+    --rust:#e08c67; --olive:#9cb980; --slate:#83b2cc;
+    --shadow: 0 6px 18px -8px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#f9f7ef; --panel:#f2ecde; --sunk:#ece2ce;
+  --ink:#2f2822; --ink-2:#62564c; --ink-3:#7a6e61;
+  --rule:#dad3c6; --rule-strong:#bab0a1;
+  --rust:#9e4427; --olive:#475a2e; --slate:#356a84;
+  --shadow: 0 1px 1px rgba(60,48,34,.05), 0 2px 4px -1px rgba(60,48,34,.06), 0 6px 12px -3px rgba(60,48,34,.07);
+}
+:root[data-theme="dark"]{
+  --paper:#14100e; --panel:#231e18; --sunk:#0c0907;
+  --ink:#f0ece5; --ink-2:#c3b9ad; --ink-3:#968a7b;
+  --rule:#39312a; --rule-strong:#5a5146;
+  --rust:#e08c67; --olive:#9cb980; --slate:#83b2cc;
+  --shadow: 0 6px 18px -8px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+a{color:var(--slate);text-underline-offset:2px}
+p{text-wrap:pretty;max-width:66ch}
+h2{font-size:1.35rem;line-height:1.2;margin:3rem 0 .75rem;letter-spacing:-.01em}
+h3{font-size:1rem;margin:1.75rem 0 .4rem}
+
+/* --- ARTIFACT: the chrome://extensions detail card ---------------------- */
+.extcard{display:grid;grid-template-columns:64px 1fr;gap:1.1rem;align-items:start;
+  background:var(--panel);border-radius:14px 14px 14px 34px;padding:1.4rem;
+  box-shadow:var(--shadow);margin-bottom:1.5rem}
+.extcard .tile{width:64px;height:64px;border-radius:14px;background:var(--sunk);
+  display:grid;place-items:center;position:relative}
+.extcard .tile::before{content:"";position:absolute;width:38px;height:38px;
+  border:5px solid var(--rust);border-radius:50%;
+  transform:rotate(-8deg) scale(1.02,.96);
+  clip-path:polygon(0 0,100% 0,100% 62%,72% 62%,72% 100%,0 100%)}
+.extcard .tile::after{content:"";position:absolute;width:19px;height:6px;
+  border-radius:3px;background:var(--rust)}
+.extcard h1{margin:.1rem 0 .2rem;font-size:1.5rem;letter-spacing:-.02em}
+.extcard .idline{font-family:var(--mono);font-size:.78rem;color:var(--ink-3);
+  word-break:break-all}
+.extcard .tagline{color:var(--ink-2);margin:.35rem 0 0}
+
+/* --- ARTIFACT: the network log ------------------------------------------ */
+.netlog{border:1px solid var(--rule-strong);border-radius:10px;overflow:hidden;
+  margin:1rem 0 1.5rem;background:var(--sunk)}
+.netlog .bar{display:flex;gap:1.2rem;padding:.5rem .85rem;background:var(--panel);
+  border-bottom:1px solid var(--rule-strong);font-family:var(--mono);
+  font-size:.72rem;color:var(--ink-3)}
+.netlog .bar b{color:var(--ink);font-weight:600}
+.netlog .cols{display:grid;grid-template-columns:1.4fr .6fr .8fr;
+  font-family:var(--mono);font-size:.72rem;color:var(--ink-3);
+  padding:.4rem .85rem;border-bottom:1px solid var(--rule)}
+.netlog .empty{padding:2rem .85rem;text-align:center;font-family:var(--mono);
+  font-size:.82rem;color:var(--ink-2)}
+.netlog .empty strong{display:block;font-size:1rem;color:var(--olive);
+  margin-bottom:.3rem;letter-spacing:.02em}
+
+/* --- ARTIFACT: the install permission ledger ---------------------------- */
+.perms{margin:1rem 0 0;padding:0;list-style:none}
+.perm{display:grid;grid-template-columns:1.2rem 1fr;gap:.75rem;
+  padding:.85rem 0;border-bottom:1px solid var(--rule)}
+.perm:last-child{border-bottom:0}
+.perm .dot{width:1.2rem;height:1.2rem;border-radius:50%;background:var(--rust);
+  margin-top:.2rem;display:grid;place-items:center;color:var(--paper);
+  font-family:var(--mono);font-size:.7rem;font-weight:700}
+.perm code{font-family:var(--mono);font-size:.85rem;color:var(--ink);
+  background:var(--sunk);padding:.1rem .35rem;border-radius:4px}
+.perm p{margin:.3rem 0 0;color:var(--ink-2);font-size:.95rem}
+
+/* --- ARTIFACT: the storage inspector ------------------------------------ */
+.store{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
+.store th{text-align:left;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--ink);padding:.45rem .6rem}
+.store td{border-bottom:1px solid var(--rule);padding:.6rem;vertical-align:top;
+  color:var(--ink-2)}
+.store td:first-child{font-family:var(--mono);font-size:.82rem;color:var(--ink);
+  white-space:nowrap}
+
+/* --- ARTIFACT: an opt-in switch ----------------------------------------- */
+.optin{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:start;
+  background:var(--panel);border-radius:14px 14px 14px 34px;padding:1.1rem 1.25rem;
+  margin:1rem 0}
+.optin .sw{width:2.6rem;height:1.5rem;border-radius:999px;background:var(--rule-strong);
+  position:relative;margin-top:.15rem}
+.optin .sw::after{content:"";position:absolute;top:3px;left:3px;width:1.1rem;
+  height:1.1rem;border-radius:50%;background:var(--paper)}
+.optin p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.optin b{color:var(--ink)}
+
+/* --- ARTIFACT: the formal clause ---------------------------------------- */
+.clause{font-family:var(--book);font-size:1.02rem;line-height:1.65;
+  border-left:3px solid var(--rust);padding:.2rem 0 .2rem 1.15rem;margin:1.25rem 0;
+  color:var(--ink)}
+.clause p{max-width:62ch}
+
+.meta{font-family:var(--mono);font-size:.75rem;color:var(--ink-3);
+  border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:1rem}
+.toggle{position:fixed;top:1rem;right:1rem;font:inherit;font-size:.75rem;
+  font-family:var(--mono);background:var(--panel);color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:999px;padding:.35rem .8rem;
+  cursor:pointer}
+@media (max-width:520px){.extcard{grid-template-columns:1fr}.netlog .cols{display:none}}
+</style>
+</head>
+<body>
+<button class="toggle" id="t">light / dark</button>
+<main>
+
+<section class="extcard">
+  <div class="tile" aria-hidden="true"></div>
+  <div>
+    <h1>Terms Checker</h1>
+    <p class="tagline">Reads the terms or privacy policy in front of you and grades it.</p>
+    <p class="idline">Privacy policy &middot; version 1.0.0 &middot; last updated 1 December 2026</p>
+  </div>
+</section>
+
+<p>This policy describes exactly what Terms Checker does with information. It is
+short because the extension does very little: it reads the page you are looking
+at, judges it on your own machine, and keeps the answer there.</p>
+
+<h2>What leaves your device</h2>
+
+<p>Nothing, unless you turn something on. The extension makes no network requests
+of its own. You do not have to take that on trust: open your browser's developer
+tools, select the Network tab, and load any terms page. The log stays empty.</p>
+
+<div class="netlog">
+  <div class="bar"><b>Network</b><span>All</span><span>Fetch/XHR</span><span>preserve log</span></div>
+  <div class="cols"><span>Name</span><span>Status</span><span>Initiator</span></div>
+  <div class="empty">
+    <strong>No requests</strong>
+    Terms Checker sends nothing to us, because there is no "us" to send it to.
+    There is no server, no account, no analytics and no advertising.
+  </div>
+</div>
+
+<h2>What it reads, and where that goes</h2>
+
+<p>To find a terms or privacy document, the extension has to be able to look at
+the pages you visit. It reads the visible text of a page and measures it: how
+much prose there is, whether the writing obliges the reader, whether clauses are
+numbered. If the page is a policy, it grades that text against a fixed rulebook.</p>
+
+<p>All of that happens inside your browser. The page text is held in memory for
+as long as the check takes and is not transmitted anywhere. The extension never reads
+what you type into form fields, passwords or payment details. It does not change
+the pages you visit, with one exception that is off unless you switch it on (the
+sign-up reminder, below). The only record it keeps of where you have been is
+your own list of the documents it graded, described under storage.</p>
+
+<p>On some Chrome installations Google provides a built-in AI model
+(Gemini Nano) that runs locally on your own machine. If it is present, Terms
+Checker uses it to improve the summary. That model is part of your browser, runs
+on your device, and involves no network request from this extension.</p>
+
+<h2>Permissions, and why each one exists</h2>
+
+<ul class="perms">
+  <li class="perm"><span class="dot" aria-hidden="true">1</span><div>
+    <code>host permission on all sites</code>
+    <p>A terms page can live at any address, so the extension cannot know in
+    advance which page to look at. It reads text only.</p>
+  </div></li>
+  <li class="perm"><span class="dot" aria-hidden="true">2</span><div>
+    <code>activeTab</code>, <code>scripting</code>
+    <p>When you click the toolbar icon or press Re-check, the extension reads the
+    text of the tab you are on. This is also the fallback used when a tab was
+    already open at the moment the extension updated.</p>
+  </div></li>
+  <li class="perm"><span class="dot" aria-hidden="true">3</span><div>
+    <code>storage</code>
+    <p>Your settings and your own list of checked documents, kept on your machine.
+    Nothing here is transmitted anywhere.</p>
+  </div></li>
+  <li class="perm"><span class="dot" aria-hidden="true">4</span><div>
+    <code>identity</code>
+    <p>Used only if you press "Create a key with OpenRouter", to complete that
+    company's sign-in so it can issue you a key. It is not used for anything
+    else, and there is no Terms Checker account.</p>
+  </div></li>
+</ul>
+
+<h2>What is stored on your machine</h2>
+
+<table class="store">
+  <thead><tr><th>Key</th><th>What it holds</th><th>Clearing it</th></tr></thead>
+  <tbody>
+    <tr><td>history</td><td>The name, document type, grade and date of each document you have checked, plus its address.</td><td>The Clear all button in the History panel.</td></tr>
+    <tr><td>verdictCache</td><td>The 40 most recent verdicts (grade, findings and the clauses quoted from the document), keyed by a hash of the document text, so revisiting a page is instant.</td><td>Clear all in the History panel; oldest removed automatically.</td></tr>
+    <tr><td>tabVerdicts, tabScans</td><td>Which open tab is showing which result, and the address of the page in that tab that was last looked at. Discarded when the tab navigates or closes, and when the browser starts.</td><td>Automatic.</td></tr>
+    <tr><td>byok</td><td>Your own API key, if you chose to add one.</td><td>The Remove key button in Settings.</td></tr>
+    <tr><td>signupReminder, aiState, dataPracticesRev</td><td>Your one preference, whether Chrome's on-device model is available, and which revision of this policy you installed under.</td><td>Uninstalling the extension.</td></tr>
+    <tr><td>historyLog, lastStorageError</td><td>A diagnostic note of the last 12 history writes (time, site name, success) and the last storage error, shown under Technical details in Settings so a fault can be diagnosed.</td><td>Clear all in the History panel.</td></tr>
+  </tbody>
+</table>
+
+<p>All of this lives in your browser's local extension storage. Uninstalling
+Terms Checker deletes it. None of it is sent anywhere.</p>
+
+<h2>The one thing that can send data, if you switch it on</h2>
+
+<div class="optin">
+  <div class="sw" aria-hidden="true"></div>
+  <div><p><b>Your own AI key.</b> Settings lets you add a personal API key from
+  Groq or OpenRouter. If, and only if, you do that, the text of the policy
+  document being checked is sent from your browser directly to whichever of
+  those providers issued the key, so that it can be summarised. It does not pass
+  through any server of ours, because there is no server of ours.</p></div>
+</div>
+
+<p>In that case the provider you chose becomes a recipient of that document text,
+and their own privacy terms apply to it. Those are the only third parties that
+can ever receive anything, and only at your instruction:</p>
+
+<ul>
+  <li><a href="https://groq.com/privacy-policy/" rel="noopener">Groq</a>, if you added a Groq key.</li>
+  <li><a href="https://openrouter.ai/privacy" rel="noopener">OpenRouter</a>, if you added an OpenRouter key.</li>
+</ul>
+
+<p>Your key is stored on your own machine and is sent only to the provider it
+belongs to. Remove it in Settings and this stops immediately.</p>
+
+<h2>Two things that happen only when you ask</h2>
+
+<p><strong>The sign-up reminder.</strong> Off by default. If you switch it on in
+Settings, a page that has a sign-up or payment form and a link to its terms gets
+one small, dismissible note in the corner suggesting you check those terms. To
+decide, the extension looks at whether such a form exists and what its button
+says. It does not read anything typed into the form, and the note is the only
+thing Terms Checker ever adds to a page.</p>
+
+<p><strong>Reporting a problem.</strong> The Report button asks you to confirm,
+then opens a GitHub issue form in a new tab. The form is filled in with the
+address and title of the page you are on, your browser version and the numbers
+the detector measured, so the fault can be reproduced. Because that information
+travels in the link, GitHub receives it when the form opens; nothing is posted
+publicly unless you submit it, and you can edit or delete any of it first.
+GitHub's own privacy statement applies to that page.</p>
+
+<h2>Personal information that happens to be in a document</h2>
+
+<p>Terms Checker does not look for personal information and has no interest in
+it. But it reads whatever text is on the page, and a policy document could in
+principle contain some. Any such text is treated exactly like the rest of the
+document: held in memory only for as long as the check takes, never transmitted
+by the extension, and never written anywhere except the local verdict cache,
+which holds the resulting grade and the short clauses it quotes rather than the
+whole document.</p>
+
+<h2>How long things are kept</h2>
+
+<p>Your history holds the most recent 100 documents and you can clear it at any
+time. The verdict cache holds the 40 most recent results and evicts the oldest
+automatically. Both live only on your machine, and uninstalling the extension
+removes them.</p>
+
+<h2>What is never collected</h2>
+
+<p>No analytics or telemetry. No advertising identifiers. No record of your
+browsing beyond the list of documents you had graded, which never leaves your
+machine. No personally identifying information, no health, financial or
+location data, and no passwords or sign-in details. The only credential the
+extension ever holds is an API key you chose to give it, kept on your machine as
+described above. No user accounts. Nothing is sold, and nothing is
+transferred to data brokers, advertising platforms or credit assessors.</p>
+
+<h2>Compliance</h2>
+
+<div class="clause">
+  <p>The use of information received from Google APIs will adhere to the
+  <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" rel="noopener">Chrome
+  Web Store User Data Policy</a>, including the Limited Use requirements. Data is
+  used solely for the single purpose stated on the store listing, which is to
+  read the policy document a user is viewing and present a summary of it to that
+  user. It is not transferred or sold to third parties for advertising, for
+  credit assessment or lending, or to data brokers, and it is not used to build
+  profiles or to serve personalised advertisements.</p>
+</div>
+
+<h2>Children</h2>
+
+<p>Terms Checker is not directed at children and collects nothing from anyone.</p>
+
+<h2>If this changes</h2>
+
+<p>If a future version sends anything anywhere by default, this page will be
+updated before that version is published, the date at the top will change, and
+the change will be described in the store listing so it is visible before you
+choose to update. A silent change to what leaves your machine would defeat the
+point of the extension.</p>
+
+<h2>Contact</h2>
+
+<p>Questions or corrections:
+<a href="https://github.com/B1G-R3D/terms-checker/issues" rel="noopener">github.com/B1G-R3D/terms-checker/issues</a>.</p>
+
+<p class="meta">Terms Checker &middot; privacy policy &middot; version 1.0.0 &middot;
+last updated 1 December 2026. This page describes the published version of the
+extension. It is informational and is not legal advice.</p>
+
+</main>
+<script>
+(function(){
+  var b=document.documentElement, k='tc-privacy-theme', s=localStorage.getItem(k);
+  if(s) b.setAttribute('data-theme', s);
+  document.getElementById('t').addEventListener('click', function(){
+    var cur=b.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    b.setAttribute('data-theme', next); localStorage.setItem(k, next);
+  });
+})();
+</script>
+</body>
+</html>
